@@ -2,11 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Spinner } from "~/components/ui/spinner";
-import type {
-  ArticleCardData,
-  CategoryDetails,
-  CategoryPostsPage,
-} from "~/types";
+import type { CategoryDetails, CategoryPostsPage } from "~/types";
 import { categories, pageSizeValues } from "../constants";
 import { retrieveCategoryPosts } from "../fetchers";
 import ArticleCard from "./article-card";
