@@ -83,7 +83,7 @@ export const categories: Record<string, CategoryDetails> = {
   },
 };
 
-export const page_size_values = {
+export const pageSizeValues = {
   PAGE_SIZE: 9,
   MORE_PAGE_SIZE: 6,
 };

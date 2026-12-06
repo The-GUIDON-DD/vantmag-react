@@ -2,12 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Spinner } from "~/components/ui/spinner";
-import type {
-  ArticleCardData,
-  CategoryDetails,
-  CategoryPostsPage,
-} from "~/types";
-import { categories, page_size_values } from "../constants";
+import type { CategoryDetails, CategoryPostsPage } from "~/types";
+import { categories, pageSizeValues } from "../constants";
 import { retrieveCategoryPosts } from "../fetchers";
 import ArticleCard from "./article-card";
 
@@ -73,7 +69,7 @@ export default function CategoryTabs() {
   const { data, isPending, isError } = useQuery({
     queryKey: ["category-posts", active.id],
     queryFn: () =>
-      retrieveCategoryPosts(active.id, 0, page_size_values.PAGE_SIZE),
+      retrieveCategoryPosts(active.id, 0, pageSizeValues.PAGE_SIZE),
   });
 
   return (

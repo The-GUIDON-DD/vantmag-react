@@ -4,7 +4,7 @@ import ArticleSkeleton from "~/components/ArticleSkeleton";
 import type { CategoryDetails } from "~/types";
 import ArticleCard from "../components/article-card";
 import ShowMore from "../components/show-more";
-import { categories, page_size_values } from "../constants";
+import { categories, pageSizeValues } from "../constants";
 import { retrieveCategoryPosts } from "../fetchers";
 import type { Route } from "./+types/category";
 import PageNotFound from "./page-not-found";
@@ -26,8 +26,8 @@ function CategoryContent({ category }: { category: CategoryDetails }) {
         category.id,
         pageParam,
         pageParam === 0
-          ? page_size_values.PAGE_SIZE
-          : page_size_values.MORE_PAGE_SIZE,
+          ? pageSizeValues.PAGE_SIZE
+          : pageSizeValues.MORE_PAGE_SIZE,
       ),
     getNextPageParam: (lastPage, pages) =>
       lastPage.hasMore && pages && typeof pages !== "undefined"

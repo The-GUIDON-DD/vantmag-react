@@ -2,7 +2,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import ArticleCard from "~/components/article-card";
 import { retrieveArticlesFromAuthor, retrieveAuthorFromSlug } from "~/fetchers";
 import type { ArticleCardData, Author } from "~/types";
-import { categories, page_size_values } from "../constants";
+import { categories, pageSizeValues } from "../constants";
 import type { Route } from "./+types/author";
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
@@ -28,8 +28,8 @@ function AuthorArticles({ author_id }: { author_id: number }) {
         author_id,
         pageParam,
         pageParam === 0
-          ? page_size_values.PAGE_SIZE
-          : page_size_values.MORE_PAGE_SIZE,
+          ? pageSizeValues.PAGE_SIZE
+          : pageSizeValues.MORE_PAGE_SIZE,
       ),
     getNextPageParam: (lastPage, pages) =>
       lastPage.hasMore
