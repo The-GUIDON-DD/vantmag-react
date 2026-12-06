@@ -7,7 +7,7 @@ import type {
   CategoryDetails,
   CategoryPostsPage,
 } from "~/types";
-import { categories, page_size_values } from "../constants";
+import { categories, pageSizeValues } from "../constants";
 import { retrieveCategoryPosts } from "../fetchers";
 import ArticleCard from "./article-card";
 
@@ -73,7 +73,7 @@ export default function CategoryTabs() {
   const { data, isPending, isError } = useQuery({
     queryKey: ["category-posts", active.id],
     queryFn: () =>
-      retrieveCategoryPosts(active.id, 0, page_size_values.PAGE_SIZE),
+      retrieveCategoryPosts(active.id, 0, pageSizeValues.PAGE_SIZE),
   });
 
   return (

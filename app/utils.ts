@@ -8,7 +8,7 @@ export function categoryFromID(catID: number) {
   const category = Object.values(categories).find(({ id }) => id === catID);
   if (!category) {
     return categories.other;
-  } // temporary: replace with aldrin's other cat
+  }
   return category;
 }
 
@@ -35,7 +35,7 @@ export function plainTextFallback(html: string) {
     result = result.replace(/<([a-zA-Z0-9-]+)[^>]*>([\s\S]*?)<\/\1>/gi, " $2 ");
   } while (result !== previous);
 
-  // remove spaces before commans and contract spaces
+  // decode entities after stripping tags, then remove spaces before commas and contract spaces
   return result.replace(/\s+,/g, ",").trim().replace(/\s+/g, " ");
 }
 
@@ -46,7 +46,7 @@ export function plainTextFallback(html: string) {
  * @param {string} html - The raw HTML string.
  */
 export function plainText(html: string) {
-  if (typeof DOMParser === "undefined" || !window.DOMParser || !DOMParser) {
+  if (typeof DOMParser === "undefined") {
     return plainTextFallback(html);
   }
 
@@ -78,8 +78,8 @@ export function parseImage(html: string | null) {
 export function getSocMedUrlsFromArticle(article: ArticleData) {
   return {
     facebook: `https://www.facebook.com/sharer.php?u=https://vantage.theguidon.com/${article.slug}`,
-    twitter: `http://x.com/share?url=https://vantage.theguidon.com/${article.slug}&text=${encodeURIComponent(article.title)}`,
-    x: `http://x.com/share?url=https://vantage.theguidon.com/${article.slug}&text=${encodeURIComponent(article.title)}`,
+    twitter: `https://x.com/share?url=https://vantage.theguidon.com/${article.slug}&text=${encodeURIComponent(article.title)}`,
+    x: `https://x.com/share?url=https://vantage.theguidon.com/${article.slug}&text=${encodeURIComponent(article.title)}`,
   };
 }
 

@@ -121,7 +121,7 @@ export async function retrieveCategoryPosts(
   url.searchParams.set("orderby", "date");
   url.searchParams.set("order", "desc");
   url.searchParams.set("offset", String(offset));
-  url.searchParams.set("per_page", String(pageSize + 1));
+  url.searchParams.set("per_page", String(pageSize));
   url.searchParams.set(
     "_fields",
     "id,date,categories,link,slug,title,excerpt,authors,featured_media",
@@ -150,7 +150,11 @@ export async function retrieveCategoryPosts(
 export async function retrieveMediaFromID(id: number) {
   const mediaUrl = new URL(`${BASE_URL}/media/${id}`);
   mediaUrl.searchParams.set("_fields", "description");
-  const data = await fetch(mediaUrl).then((res) => res.json());
+  const response = await fetch(mediaUrl);
+  if (!response.ok) {
+    throw new Error(`Could not load media (${response.status})`);
+  }
+  const data = await response.json();
   const parsedData: MediaResponse = MediaSchema.parse(data);
 
   return parsedData.description.rendered;
@@ -177,9 +181,16 @@ export async function retrieveArticleFromSlug(
     fields.map(encodeURIComponent).join(","),
   );
 
-  const data = await fetch(articleUrl).then((res) => res.json());
+  const response = await fetch(articleUrl);
+  if (!response.ok) {
+    throw new Error(`Could not load article (${response.status})`);
+  }
+  const data = await response.json();
 
   const parsedData: ArticleResponse[] = ArticleSchema.array().parse(data);
+  if (parsedData.length === 0) {
+    throw new Error("Article not found.");
+  }
   const articleRes = parsedData[0];
 
   return articleResponseToArticleData(articleRes);
@@ -201,6 +212,7 @@ export async function retrieveRelatedArticles(
     "slug",
     "date",
     "title.rendered",
+    "excerpt",
     "categories",
     "authors",
     "featured_media",
@@ -211,9 +223,13 @@ export async function retrieveRelatedArticles(
   }
   url.searchParams.set("exclude", String(article.id));
   url.searchParams.set("per_page", String(3));
-  url.searchParams.set("fields", fields.join(","));
+  url.searchParams.set("_fields", fields.join(","));
 
-  const data = await fetch(url).then((res) => res.json());
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load related articles (${response.status})`);
+  }
+  const data = await response.json();
   const parsedData: CategoryPostResponse[] =
     CategoryPostSchema.array().parse(data);
 
@@ -226,7 +242,11 @@ export async function retrieveAuthorFromSlug(slug: string): Promise<Author> {
   url.searchParams.set("slug", slug);
   url.searchParams.set("_fields", fields.join(","));
 
-  const data = await fetch(url).then((res) => res.json());
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load author (${response.status})`);
+  }
+  const data = await response.json();
   const parsedData: AuthorResponse[] = AuthorSchema.array().parse(data);
   if (parsedData.length < 1) {
     throw new Error("Author not found.");
@@ -273,10 +293,13 @@ export async function retrieveArticlesFromAuthor(
   url.searchParams.set("orderby", "date");
   url.searchParams.set("order", "desc");
   url.searchParams.set("offset", String(offset));
-  url.searchParams.set("per_page", String(pageSize + 1));
+  url.searchParams.set("per_page", String(pageSize));
   url.searchParams.set("_fields", fields.map(encodeURIComponent).join(","));
 
   const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Could not load author articles (${res.status})`);
+  }
   const totalPages = parseInt(res.headers.get("X-WP-TotalPages") || "0", 10);
 
   const data = await res.json();
@@ -311,12 +334,9 @@ export async function retrieveArticlesFromSearch(
 ): Promise<CategoryPostsPage> {
   const url = new URL(`${BASE_URL}/posts`);
   url.searchParams.set("search", term);
-  // Same order as the original site: title matches first.
   url.searchParams.set("orderby", "relevance");
   url.searchParams.set("offset", String(offset));
-  // Request one extra post to know if there are more results without
-  // risking an out-of-range page error from WordPress.
-  url.searchParams.set("per_page", String(pageSize + 1));
+  url.searchParams.set("per_page", String(pageSize));
   url.searchParams.set("_fields", SEARCH_POST_FIELDS.join(","));
 
   const response = await fetch(url);

@@ -222,7 +222,7 @@ describe("retrieveRelatedArticles", () => {
     );
     expect(calledUrl.searchParams.get("exclude")).toBe(String(mockArticle.id));
     expect(calledUrl.searchParams.get("per_page")).toBe("3");
-    expect(calledUrl.searchParams.get("fields")).toBeDefined();
+    expect(calledUrl.searchParams.get("_fields")).toContain("excerpt");
   });
 
   it("returns the correct related articles on success", async () => {
@@ -542,7 +542,7 @@ describe("retrieveArticlesFromAuthor", () => {
     expect(calledUrl.pathname.endsWith("/posts")).toBe(true);
     expect(calledUrl.searchParams.get("ppma_author")).toBe(String(authorId));
     expect(calledUrl.searchParams.get("offset")).toBe(String(offset));
-    expect(calledUrl.searchParams.get("per_page")).toBe(String(pageSize + 1));
+    expect(calledUrl.searchParams.get("per_page")).toBe(String(pageSize));
     expect(calledUrl.searchParams.get("orderby")).toBe("date");
     expect(calledUrl.searchParams.get("order")).toBe("desc");
     expect(calledUrl.searchParams.get("_fields")).toContain("id");
