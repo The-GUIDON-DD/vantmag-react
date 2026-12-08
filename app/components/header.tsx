@@ -55,7 +55,7 @@ function Search({ hidden = true }: { hidden?: boolean }) {
 }
 function Sidebar({ hideSidebar }: { hideSidebar: () => void }) {
   return (
-    <aside className="fixed inset-0 h-dvh w-dvw flex flex-col bg-vant-purple px-10">
+    <aside className="fixed inset-0 h-dvh w-dvw flex flex-col bg-vant-purple px-10 z-1000">
       <button
         type="button"
         id="sidebar-btn"
