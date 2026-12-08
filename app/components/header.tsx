@@ -59,7 +59,7 @@ function Sidebar({ hideSidebar }: { hideSidebar: () => void }) {
       <button
         type="button"
         id="sidebar-btn"
-        className="absolute z-10 outline-none top-9 left-8  text-white text-3xl border-2 border-red-300"
+        className="absolute outline-none top-9 left-8  text-white text-3xl border-2 border-red-300 z-1000"
         onClick={hideSidebar}
       >
         <RxCross1 />
