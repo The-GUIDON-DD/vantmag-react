@@ -22,9 +22,6 @@ export default defineConfig((ctx) => {
             headSamplingRate: 1,
             persist: true,
           },
-          issueDetection: {
-            enabled: true,
-          },
         },
       },
     };
@@ -48,9 +45,6 @@ export default defineConfig((ctx) => {
           enabled: false,
           headSamplingRate: 1,
           persist: true,
-        },
-        issueDetection: {
-          enabled: true,
         },
       },
     },
