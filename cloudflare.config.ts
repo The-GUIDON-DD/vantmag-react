@@ -1,16 +1,5 @@
 import { defineConfig } from "cf/config";
 
-/**
- * This migration needs manual work. Resolve every TODO in this file, then remove the error below.
- */
-/**
- * TODO(@cloudflare): cf migrate: previews: Preview configuration was converted to `ctx.isPreview` handling. Review the generated Preview branch.
- * @see https://developers.cloudflare.com/workers/wrangler/configuration/#previews
- */
-throw new Error(
-  "Migration incomplete. Resolve every cf migrate TODO in `cloudflare.config.ts`.",
-);
-
 export default defineConfig((ctx) => {
   if (ctx.isPreview) {
     return {
@@ -64,10 +53,6 @@ export default defineConfig((ctx) => {
           enabled: true,
         },
       },
-      /**
-       * TODO(@cloudflare): cf migrate: Preview configuration was converted to `ctx.isPreview` handling. Review the generated Preview branch.
-       * @see https://developers.cloudflare.com/workers/wrangler/configuration/#previews
-       */
     },
   };
 });
