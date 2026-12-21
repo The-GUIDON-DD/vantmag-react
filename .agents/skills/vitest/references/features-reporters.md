@@ -23,6 +23,7 @@ export default defineConfig({
 ## Default Selection
 
 When `reporters` is unset, Vitest auto-selects:
+
 - `default` for normal terminal runs
 - **`minimal` (alias `agent`)** when it detects an **AI coding agent** — only failed tests + errors, no summary or passing logs, optimized to cut token usage
 - `github-actions` is added when `process.env.GITHUB_ACTIONS === 'true'`
