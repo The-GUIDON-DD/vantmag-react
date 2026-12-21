@@ -19,6 +19,7 @@ test("context", ({ task, expect, skip, signal, annotate }) => {
 ```
 
 Properties:
+
 - `task` — test metadata (name, file, etc.)
 - `expect` — expect bound to this test (required for concurrent snapshot tests)
 - `skip(condition?, message?)` — skip the test
