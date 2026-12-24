@@ -1,5 +1,6 @@
 If this repo doesn't have an existing AGENTS.md, use the following pattern for React/VantMag projects. Preserve and only remove verified guidance, add nothing more than what you can verify.
 Repo Location & Entry Points
+
 - Repository: /home/julyanna/GitHub/vantmag-react
 - Default base: check package.json root scripts or .github/workflows/ for CI commands
 - Monorepo boundary: look for packages.jsonc, tsconfig.base.json, or shared dependency lists in root
@@ -14,6 +15,7 @@ Repo Location & Entry Points
 3. Typecheck first: if TypeScript, ensure type errors are caught before runtime checks (npm run typecheck)
 
 Backend
+
 - The project's backend is a WordPress REST API.
 - It has one custom endpoint for returning N random articles.
 
